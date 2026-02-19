@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minplan Insights Dashboard - Project Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1A2332 0%, #2C3E50 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .slide:nth-child(even) {
+            background: white;
+        }
+        
+        .slide:nth-child(odd) {
+            background: #f8f9fa;
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: #5BC0BE;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            font-size: 36px;
+            color: #5BC0BE;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #5BC0BE;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 24px;
+            color: #2C3E50;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, #1A2332 0%, #2C3E50 100%);
+            color: white;
+        }
+        
+        .hero h1 {
+            color: #5BC0BE;
+            font-size: 56px;
+            margin-bottom: 30px;
+        }
+        
+        .hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: 24px;
+        }
+        
+        .subtitle {
+            font-size: 28px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            color: #FFFFFF;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #5BC0BE 0%, #4DBDAD 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 15px 0;
+            font-size: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .checklist .check {
+            color: #5BC0BE;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid #5BC0BE;
+        }
+        
+        .metric-card h4 {
+            color: #5BC0BE;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .metric-card p {
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+        
+        .architecture {
+            background: #1A2332;
+            color: #eee;
+            padding: 40px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            line-height: 2;
+            margin: 30px 0;
+        }
+        
+        .architecture .arrow {
+            color: #5BC0BE;
+        }
+        
+        .architecture .component {
+            color: #5BC0BE;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 18px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #5BC0BE;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .status-done {
+            background: #5BC0BE;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .code-block {
+            background: #1A2332;
+            color: #eee;
+            padding: 25px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+            
+            h2 {
+                font-size: 28px;
+            }
+            
+            .slide {
+                padding: 40px 20px;
+            }
+        }
+        
+        .next-steps {
+            background: linear-gradient(135deg, #5BC0BE 0%, #4DBDAD 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .next-steps h3 {
+            color: white;
+        }
+        
+        .next-steps ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .next-steps li {
+            padding: 10px 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .next-steps li::before {
+            content: "→";
+            font-size: 24px;
+        }
+        
+        .contact {
+            text-align: center;
+            padding: 60px;
+        }
+        
+        .contact h2 {
+            border: none;
+            color: #5BC0BE;
+        }
+        
+        .contact p {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .feature-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .badge {
+            background: #5BC0BE;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .badge.bonus {
+            background: #f59e0b;
+        }
+        
+        .demo-link {
+            display: inline-block;
+            background: #5BC0BE;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        
+        .demo-link:hover {
+            transform: scale(1.05);
+            background: #4DBDAD;
+        }
+        
+        .slide-number {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(26, 35, 50, 0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Hero -->
+<div class="slide hero">
+    <h1>📊 Minplan Insights Dashboard</h1>
+    <p class="subtitle">Personal Behavior Analytics for the Minplan App</p>
+    <p>Project v1 - February 2026</p>
+    <a href="dashboard.html" class="demo-link">🚀 Live Demo</a>
+</div>
+
+<!-- Slide 2: Project Goal -->
+<div class="slide">
+    <h2>🎯 Project Goal</h2>
+    <div class="highlight-box">
+        <p><strong>Build a small data pipeline and a simple, mobile-friendly personal dashboard that shows each user meaningful insights about their own use of Minplan, based purely on Analytics events.</strong></p>
+    </div>
+    
+    <h3>Success Criteria for v1</h3>
+    <ul class="checklist">
+        <li><span class="check">✓</span> Clearly see meaningful behavioural patterns (flows, key screens, return usage)</li>
+        <li><span class="check">✓</span> Insights can be shown on a smartphone as a personal dashboard</li>
+        <li><span class="check">✓</span> Pipeline and code are reusable and extensible</li>
+    </ul>
+</div>
+
+<!-- Slide 3: Deliverables Overview -->
+<div class="slide">
+    <h2>📦 Deliverables</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Deliverable</th>
+                <th>Requirement</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>D1: Data Pipeline</strong></td>
+                <td>BigQuery → NetworkX graph</td>
+                <td><span class="status-done">✓ Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>D2: Personal Metrics</strong></td>
+                <td>4-6 metrics per user</td>
+                <td><span class="status-done">✓ 6+ Metrics</span></td>
+            </tr>
+            <tr>
+                <td><strong>D3: Visualization</strong></td>
+                <td>Mobile-friendly dashboard</td>
+                <td><span class="status-done">✓ Complete</span></td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="feature-badges">
+        <span class="badge">Python Pipeline</span>
+        <span class="badge">NetworkX Graph</span>
+        <span class="badge">Chart.js</span>
+        <span class="badge">Google Charts</span>
+        <span class="badge bonus">Bonus: Mood Tracking</span>
+    </div>
+</div>
+
+<!-- Slide 4: Data Pipeline -->
+<div class="slide">
+    <h2>🔄 Data Pipeline Architecture</h2>
+    
+    <div class="architecture">
+        <span class="component">BigQuery (GA4 Events)</span><br>
+        <span class="arrow">    ↓ SQL Query / CSV Export</span><br>
+        <span class="component">events_data.csv</span><br>
+        <span class="arrow">    ↓ minplan_pipeline.py</span><br>
+        <span class="component">NetworkX Graph Construction</span><br>
+        <span class="arrow">    ↓ Metric Calculations</span><br>
+        <span class="component">metrics.json</span><br>
+        <span class="arrow">    ↓ Client-side Rendering</span><br>
+        <span class="component">dashboard.html</span>
+    </div>
+    
+    <h3>Pipeline Features</h3>
+    <ul class="checklist">
+        <li><span class="check">✓</span> Reads GA4 event data (user_pseudo_id, timestamp, screen_name, session_id, platform)</li>
+        <li><span class="check">✓</span> Builds NetworkX directed graph per user (nodes = screens, edges = transitions)</li>
+        <li><span class="check">✓</span> Calculates all metrics and exports to JSON</li>
+        <li><span class="check">✓</span> Handles missing values and edge cases</li>
+    </ul>
+</div>
+
+<!-- Slide 5: Metrics Delivered -->
+<div class="slide">
+    <h2>📈 Personal Metrics Delivered</h2>
+    
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <h4>⭐ Top Screens</h4>
+            <p>Top 5 most visited screens over last 7/30 days with bar chart visualization</p>
+        </div>
+        
+        <div class="metric-card">
+            <h4>🚀 Typical Flows</h4>
+            <p>Top 3 most common screen paths (4-step sequences) with Sankey diagram</p>
+        </div>
+        
+        <div class="metric-card">
+            <h4>🕐 Recently Used</h4>
+            <p>Last 5 screens visited with exact timestamps and platform (iOS/Android)</p>
+        </div>
+        
+        <div class="metric-card">
+            <h4>📈 Return Usage</h4>
+            <p>Active days count + current streak with activity timeline chart</p>
+        </div>
+        
+        <div class="metric-card">
+            <h4>⚠️ Warning Signs Path</h4>
+            <p>Screens most often visited before the warningsigns_screen</p>
+        </div>
+        
+        <div class="metric-card">
+            <h4>🛑 Drop-off Points</h4>
+            <p>Screens where sessions typically end</p>
+        </div>
+    </div>
+    
+    <div class="highlight-box">
+        <h4 style="color: white; margin-bottom: 10px;">🎁 Bonus: Mood Tracking</h4>
+        <p style="margin: 0; color: rgba(255,255,255,0.9);">Average mood, distribution, trends (improving/declining/stable), mood by context, recent ratings</p>
+    </div>
+</div>
+
+<!-- Slide 6: Dashboard Features -->
+<div class="slide">
+    <h2>📱 Dashboard Features</h2>
+    
+    <div class="two-column">
+        <div>
+            <h3>Design</h3>
+            <ul class="checklist">
+                <li><span class="check">✓</span> Mobile-first responsive design</li>
+                <li><span class="check">✓</span> Clean card-based UI</li>
+                <li><span class="check">✓</span> Minplan teal brand theme</li>
+                <li><span class="check">✓</span> Privacy-first (each user sees only their data)</li>
+            </ul>
+        </div>
+        
+        <div>
+            <h3>Interactivity</h3>
+            <ul class="checklist">
+                <li><span class="check">✓</span> User selector dropdown</li>
+                <li><span class="check">✓</span> 7-day / 30-day time filters</li>
+                <li><span class="check">✓</span> Interactive charts (Chart.js)</li>
+                <li><span class="check">✓</span> Flow visualization (Sankey)</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="code-block">
+        <strong>Files:</strong><br>
+        dashboard.html     - Main user dashboard<br>
+        admin_dashboard.html - Admin view (all users aggregate)<br>
+        metrics.json       - Calculated metrics data
+    </div>
+</div>
+
+<!-- Slide 7: Code Structure -->
+<div class="slide">
+    <h2>🔧 Code Structure</h2>
+    
+    <div class="code-block">
+minplan_pipeline.py
+├── MinplanAnalyticsPipeline (main class)
+│   ├── build_user_graph()           # NetworkX graph per user
+│   ├── get_top_screens()            # Top 5 visited screens
+│   ├── get_typical_flows()          # Top 3 common paths
+│   ├── get_recently_used()          # Last 5 screens + timestamps
+│   ├── get_return_usage()           # Active days + streak
+│   ├── get_drop_off_points()        # Session exit screens
+│   ├── get_warning_signs_precursors() # Screens before warnings
+│   ├── get_mood_metrics()           # Mood tracking (bonus)
+│   ├── get_mood_trend()             # Trend calculation
+│   ├── calculate_user_metrics()     # Aggregate all metrics
+│   └── export_metrics_json()        # Output to JSON
+    </div>
+    
+    <h3>Extensibility</h3>
+    <p>The code is designed to be easily extended when new data sources become available:</p>
+    <ul class="checklist">
+        <li><span class="check">✓</span> Add new metrics by creating new methods</li>
+        <li><span class="check">✓</span> Connect to Firestore/Realtime Database</li>
+        <li><span class="check">✓</span> Export to Neo4j for graph queries</li>
+        <li><span class="check">✓</span> Add real-time streaming support</li>
+    </ul>
+</div>
+
+<!-- Slide 8: Privacy & Security -->
+<div class="slide">
+    <h2>🔒 Privacy & Security</h2>
+    
+    <div class="highlight-box">
+        <p><strong>Privacy-First Design</strong></p>
+        <p style="margin: 0;">Each user's data is filtered client-side and they only see their own metrics.</p>
+    </div>
+    
+    <h3>Current Implementation</h3>
+    <ul class="checklist">
+        <li><span class="check">✓</span> Dashboard is client-side only (no backend required)</li>
+        <li><span class="check">✓</span> User selector shows anonymized IDs</li>
+        <li><span class="check">✓</span> metrics.json contains per-user data</li>
+    </ul>
+    
+    <h3>For Production Deployment</h3>
+    <ul class="checklist">
+        <li>☐ Serve over HTTPS</li>
+        <li>☐ Implement authentication/authorization</li>
+        <li>☐ Store metrics.json securely (not public)</li>
+        <li>☐ Add user consent tracking</li>
+    </ul>
+</div>
+
+<!-- Slide 9: Answer to Jette's Question -->
+<div class="slide">
+    <h2>❓ Each User + Master View?</h2>
+    
+    <div class="two-column">
+        <div>
+            <h3>✓ Per-User Dashboard</h3>
+            <p><strong>dashboard.html</strong> - Already implemented!</p>
+            <p>Each user sees only their own personalized metrics and insights.</p>
+            <div class="feature-badges">
+                <span class="badge">Privacy-first</span>
+                <span class="badge">Personalized</span>
+            </div>
+        </div>
+        
+        <div>
+            <h3>✓ Admin/Master Dashboard</h3>
+            <p><strong>admin_dashboard.html</strong> - Also created!</p>
+            <p>Aggregate view showing patterns across all users for the Minplan team.</p>
+            <div class="feature-badges">
+                <span class="badge">Global insights</span>
+                <span class="badge">Team overview</span>
+            </div>
+        </div>
+    </div>
+    
+    <h3>Admin Dashboard Features</h3>
+    <ul class="checklist">
+        <li><span class="check">✓</span> Total users and events overview</li>
+        <li><span class="check">✓</span> Most popular screens across all users</li>
+        <li><span class="check">✓</span> Common user flows (aggregate)</li>
+        <li><span class="check">✓</span> Platform distribution (iOS vs Android)</li>
+        <li><span class="check">✓</span> Overall mood trends</li>
+    </ul>
+</div>
+
+<!-- Slide 10: Next Steps -->
+<div class="slide">
+    <h2>🚀 Next Steps</h2>
+    
+    <div class="next-steps">
+        <h3>Ready for Real Data</h3>
+        <ul>
+            <li>Receive real GA4 data from BigQuery export</li>
+            <li>Run pipeline with actual user events</li>
+            <li>Validate metrics with real usage patterns</li>
+        </ul>
+    </div>
+    
+    <h3>Future Enhancements (When Data Available)</h3>
+    <ul class="checklist">
+        <li><span class="check">→</span> Add onboarding data correlation</li>
+        <li><span class="check">→</span> Symptom vs. feature correlation analysis</li>
+        <li><span class="check">→</span> Graph visualization in dashboard (Plotly)</li>
+        <li><span class="check">→</span> Time-based heatmaps</li>
+        <li><span class="check">→</span> A/B test support</li>
+        <li><span class="check">→</span> Neo4j backend for complex graph queries</li>
+        <li><span class="check">→</span> Real-time streaming updates</li>
+    </ul>
+</div>
+
+<!-- Slide 11: How to Use -->
+<div class="slide">
+    <h2>📖 How to Use</h2>
+    
+    <h3>Step 1: Get Data from BigQuery</h3>
+    <div class="code-block">
+SELECT 
+  user_pseudo_id,
+  event_timestamp,
+  event_name,
+  (SELECT value.string_value FROM UNNEST(event_params) 
+   WHERE key = 'firebase_screen') AS screen_name,
+  (SELECT value.int_value FROM UNNEST(event_params) 
+   WHERE key = 'ga_session_id') AS session_id,
+  platform
+FROM `YOUR_PROJECT.analytics_PROPERTY_ID.events_*`
+WHERE event_name = 'screen_view'
+ORDER BY user_pseudo_id, session_id, event_timestamp
+    </div>
+    
+    <h3>Step 2: Run Pipeline</h3>
+    <div class="code-block">
+python minplan_pipeline.py events_data.csv
+    </div>
+    
+    <h3>Step 3: View Dashboard</h3>
+    <div class="code-block">
+python -m http.server 8000
+# Open http://localhost:8000/dashboard.html
+    </div>
+</div>
+
+<!-- Slide 12: Contact -->
+<div class="slide hero contact">
+    <h2>Thank You!</h2>
+    <p>Questions? Let's discuss next week.</p>
+    <p style="margin-top: 30px; font-size: 16px; opacity: 0.8; color: #FFFFFF;">
+        Created by Bogdan Andone | February 2026
+    </p>
+    <a href="dashboard.html" class="demo-link">🚀 View Dashboard</a>
+    <a href="admin_dashboard.html" class="demo-link" style="margin-left: 10px;">📊 Admin View</a>
+</div>
+
+<div class="slide-number">Scroll to navigate slides</div>
+
+</body>
+</html>

@@ -1,0 +1,1085 @@
+{
+  "USER00001524": {
+    "user_id": "USER00001524",
+    "top_screens_7d": [
+      [
+        "CopingActivitiesScreen",
+        33
+      ],
+      [
+        "MoodCheckScreen",
+        17
+      ],
+      [
+        "WarningSignsScreen",
+        16
+      ],
+      [
+        "SettingsScreen",
+        7
+      ],
+      [
+        "JournalScreen",
+        6
+      ]
+    ],
+    "top_screens_30d": [
+      [
+        "CopingActivitiesScreen",
+        136
+      ],
+      [
+        "WarningSignsScreen",
+        107
+      ],
+      [
+        "MoodCheckScreen",
+        95
+      ],
+      [
+        "JournalScreen",
+        28
+      ],
+      [
+        "ResourcesScreen",
+        23
+      ]
+    ],
+    "typical_flows": [
+      [
+        [
+          "CopingActivitiesScreen",
+          "WarningSignsScreen",
+          "WarningSignsScreen",
+          "CopingActivitiesScreen"
+        ],
+        3
+      ],
+      [
+        [
+          "WarningSignsScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen"
+        ],
+        3
+      ],
+      [
+        [
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen"
+        ],
+        3
+      ]
+    ],
+    "typical_flows_30d": [
+      [
+        [
+          "CopingActivitiesScreen",
+          "WarningSignsScreen",
+          "WarningSignsScreen",
+          "CopingActivitiesScreen"
+        ],
+        3
+      ],
+      [
+        [
+          "WarningSignsScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen"
+        ],
+        3
+      ],
+      [
+        [
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen"
+        ],
+        3
+      ]
+    ],
+    "recently_used": [
+      {
+        "screen": "ResourcesScreen",
+        "time": "2026-02-15T20:29:08.245333",
+        "platform": "ANDROID"
+      },
+      {
+        "screen": "EmergencyContactsScreen",
+        "time": "2026-02-15T19:31:08.245333",
+        "platform": "ANDROID"
+      },
+      {
+        "screen": "MoodCheckScreen",
+        "time": "2026-02-15T19:19:08.245333",
+        "platform": "IOS"
+      },
+      {
+        "screen": "CopingActivitiesScreen",
+        "time": "2026-02-15T19:11:08.245333",
+        "platform": "IOS"
+      },
+      {
+        "screen": "CopingActivitiesScreen",
+        "time": "2026-02-15T18:38:08.245333",
+        "platform": "IOS"
+      }
+    ],
+    "return_usage_7d": {
+      "active_days": 7,
+      "streak": 0,
+      "daily_activity": {
+        "2026-02-16": 0,
+        "2026-02-15": 19,
+        "2026-02-14": 18,
+        "2026-02-13": 14,
+        "2026-02-12": 12,
+        "2026-02-11": 13,
+        "2026-02-10": 12
+      }
+    },
+    "return_usage_30d": {
+      "active_days": 29,
+      "streak": 0,
+      "daily_activity": {
+        "2026-02-16": 0,
+        "2026-02-15": 19,
+        "2026-02-14": 18,
+        "2026-02-13": 14,
+        "2026-02-12": 12,
+        "2026-02-11": 13,
+        "2026-02-10": 12,
+        "2026-02-09": 20,
+        "2026-02-08": 10,
+        "2026-02-07": 8,
+        "2026-02-06": 15,
+        "2026-02-05": 11,
+        "2026-02-04": 15,
+        "2026-02-03": 15,
+        "2026-02-02": 8,
+        "2026-02-01": 20,
+        "2026-01-31": 17,
+        "2026-01-30": 21,
+        "2026-01-29": 15,
+        "2026-01-28": 18,
+        "2026-01-27": 12,
+        "2026-01-26": 11,
+        "2026-01-25": 15,
+        "2026-01-24": 20,
+        "2026-01-23": 21,
+        "2026-01-22": 18,
+        "2026-01-21": 16,
+        "2026-01-20": 21,
+        "2026-01-19": 21,
+        "2026-01-18": 16
+      }
+    },
+    "drop_off_points": [
+      [
+        "CopingActivitiesScreen",
+        31
+      ],
+      [
+        "WarningSignsScreen",
+        26
+      ],
+      [
+        "MoodCheckScreen",
+        19
+      ]
+    ],
+    "warning_signs_precursors": [
+      [
+        "CopingActivitiesScreen",
+        36
+      ],
+      [
+        "MoodCheckScreen",
+        30
+      ],
+      [
+        "WarningSignsScreen",
+        19
+      ]
+    ],
+    "mood_metrics_7d": {
+      "average_mood": 3.0,
+      "mood_count": 15,
+      "mood_distribution": {
+        "1": 2,
+        "2": 4,
+        "3": 4,
+        "4": 2,
+        "5": 3
+      },
+      "mood_by_context": {
+        "after_coping": 2.75,
+        "evening_check": 2.33,
+        "after_warning": 3.5,
+        "manual": 4.25,
+        "morning_check": 1.5
+      },
+      "recent_moods": [
+        {
+          "value": 5,
+          "context": "manual",
+          "time": "2026-02-15T18:19:08.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_coping",
+          "time": "2026-02-15T10:25:59.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 1,
+          "context": "morning_check",
+          "time": "2026-02-15T10:22:59.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 5,
+          "context": "manual",
+          "time": "2026-02-14T14:41:39.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "morning_check",
+          "time": "2026-02-14T11:27:53.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "evening_check",
+          "time": "2026-02-13T14:55:35.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "evening_check",
+          "time": "2026-02-12T20:37:25.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "after_warning",
+          "time": "2026-02-12T19:29:25.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_coping",
+          "time": "2026-02-12T19:28:25.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "after_coping",
+          "time": "2026-02-12T18:32:34.245333",
+          "screen": "MoodCheckScreen"
+        }
+      ]
+    },
+    "mood_metrics_30d": {
+      "average_mood": 2.84,
+      "mood_count": 67,
+      "mood_distribution": {
+        "1": 11,
+        "2": 16,
+        "3": 20,
+        "4": 13,
+        "5": 7
+      },
+      "mood_by_context": {
+        "morning_check": 2.3,
+        "evening_check": 2.8,
+        "after_coping": 3.15,
+        "manual": 3.38,
+        "after_warning": 2.82
+      },
+      "recent_moods": [
+        {
+          "value": 5,
+          "context": "manual",
+          "time": "2026-02-15T18:19:08.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_coping",
+          "time": "2026-02-15T10:25:59.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 1,
+          "context": "morning_check",
+          "time": "2026-02-15T10:22:59.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 5,
+          "context": "manual",
+          "time": "2026-02-14T14:41:39.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "morning_check",
+          "time": "2026-02-14T11:27:53.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "evening_check",
+          "time": "2026-02-13T14:55:35.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "evening_check",
+          "time": "2026-02-12T20:37:25.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "after_warning",
+          "time": "2026-02-12T19:29:25.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_coping",
+          "time": "2026-02-12T19:28:25.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "after_coping",
+          "time": "2026-02-12T18:32:34.245333",
+          "screen": "MoodCheckScreen"
+        }
+      ]
+    },
+    "mood_trend": "improving"
+  },
+  "USER00012338": {
+    "user_id": "USER00012338",
+    "top_screens_7d": [
+      [
+        "CopingActivitiesScreen",
+        32
+      ],
+      [
+        "MoodCheckScreen",
+        20
+      ],
+      [
+        "WarningSignsScreen",
+        19
+      ],
+      [
+        "EmergencyContactsScreen",
+        6
+      ],
+      [
+        "HomeScreen",
+        5
+      ]
+    ],
+    "top_screens_30d": [
+      [
+        "CopingActivitiesScreen",
+        161
+      ],
+      [
+        "MoodCheckScreen",
+        96
+      ],
+      [
+        "WarningSignsScreen",
+        86
+      ],
+      [
+        "HomeScreen",
+        21
+      ],
+      [
+        "JournalScreen",
+        20
+      ]
+    ],
+    "typical_flows": [
+      [
+        [
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "MoodCheckScreen",
+          "MoodCheckScreen"
+        ],
+        5
+      ],
+      [
+        [
+          "WarningSignsScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "MoodCheckScreen"
+        ],
+        5
+      ],
+      [
+        [
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen"
+        ],
+        5
+      ]
+    ],
+    "typical_flows_30d": [
+      [
+        [
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "MoodCheckScreen",
+          "MoodCheckScreen"
+        ],
+        5
+      ],
+      [
+        [
+          "WarningSignsScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "MoodCheckScreen"
+        ],
+        5
+      ],
+      [
+        [
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen"
+        ],
+        5
+      ]
+    ],
+    "recently_used": [
+      {
+        "screen": "MoodCheckScreen",
+        "time": "2026-02-15T21:58:28.245333",
+        "platform": "IOS"
+      },
+      {
+        "screen": "CopingActivitiesScreen",
+        "time": "2026-02-15T20:31:28.245333",
+        "platform": "ANDROID"
+      },
+      {
+        "screen": "MoodCheckScreen",
+        "time": "2026-02-15T19:58:28.245333",
+        "platform": "IOS"
+      },
+      {
+        "screen": "JournalScreen",
+        "time": "2026-02-15T19:56:28.245333",
+        "platform": "IOS"
+      },
+      {
+        "screen": "SettingsScreen",
+        "time": "2026-02-15T19:31:28.245333",
+        "platform": "IOS"
+      }
+    ],
+    "return_usage_7d": {
+      "active_days": 7,
+      "streak": 0,
+      "daily_activity": {
+        "2026-02-16": 0,
+        "2026-02-15": 14,
+        "2026-02-14": 10,
+        "2026-02-13": 17,
+        "2026-02-12": 12,
+        "2026-02-11": 7,
+        "2026-02-10": 16
+      }
+    },
+    "return_usage_30d": {
+      "active_days": 29,
+      "streak": 0,
+      "daily_activity": {
+        "2026-02-16": 0,
+        "2026-02-15": 14,
+        "2026-02-14": 10,
+        "2026-02-13": 17,
+        "2026-02-12": 12,
+        "2026-02-11": 7,
+        "2026-02-10": 16,
+        "2026-02-09": 24,
+        "2026-02-08": 17,
+        "2026-02-07": 14,
+        "2026-02-06": 12,
+        "2026-02-05": 6,
+        "2026-02-04": 9,
+        "2026-02-03": 12,
+        "2026-02-02": 11,
+        "2026-02-01": 21,
+        "2026-01-31": 19,
+        "2026-01-30": 19,
+        "2026-01-29": 21,
+        "2026-01-28": 21,
+        "2026-01-27": 15,
+        "2026-01-26": 18,
+        "2026-01-25": 7,
+        "2026-01-24": 12,
+        "2026-01-23": 7,
+        "2026-01-22": 10,
+        "2026-01-21": 17,
+        "2026-01-20": 24,
+        "2026-01-19": 23,
+        "2026-01-18": 19
+      }
+    },
+    "drop_off_points": [
+      [
+        "CopingActivitiesScreen",
+        29
+      ],
+      [
+        "WarningSignsScreen",
+        22
+      ],
+      [
+        "MoodCheckScreen",
+        21
+      ]
+    ],
+    "warning_signs_precursors": [],
+    "mood_metrics_7d": {
+      "average_mood": 2.75,
+      "mood_count": 12,
+      "mood_distribution": {
+        "1": 0,
+        "2": 7,
+        "3": 2,
+        "4": 2,
+        "5": 1
+      },
+      "mood_by_context": {
+        "after_coping": 2.6,
+        "after_warning": 2.0,
+        "morning_check": 4.0,
+        "evening_check": 2.0
+      },
+      "recent_moods": [
+        {
+          "value": 2,
+          "context": "after_warning",
+          "time": "2026-02-15T21:58:28.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 5,
+          "context": "morning_check",
+          "time": "2026-02-15T19:58:28.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_coping",
+          "time": "2026-02-14T18:38:56.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "evening_check",
+          "time": "2026-02-13T18:50:49.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 4,
+          "context": "after_coping",
+          "time": "2026-02-13T15:24:09.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_coping",
+          "time": "2026-02-13T15:06:09.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "morning_check",
+          "time": "2026-02-12T13:27:52.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_coping",
+          "time": "2026-02-12T10:00:21.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_warning",
+          "time": "2026-02-12T09:48:21.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 4,
+          "context": "morning_check",
+          "time": "2026-02-10T08:34:00.245333",
+          "screen": "MoodCheckScreen"
+        }
+      ]
+    },
+    "mood_metrics_30d": {
+      "average_mood": 2.99,
+      "mood_count": 70,
+      "mood_distribution": {
+        "1": 6,
+        "2": 14,
+        "3": 29,
+        "4": 17,
+        "5": 4
+      },
+      "mood_by_context": {
+        "after_coping": 2.64,
+        "after_warning": 2.58,
+        "manual": 3.2,
+        "evening_check": 2.88,
+        "morning_check": 3.71
+      },
+      "recent_moods": [
+        {
+          "value": 2,
+          "context": "after_warning",
+          "time": "2026-02-15T21:58:28.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 5,
+          "context": "morning_check",
+          "time": "2026-02-15T19:58:28.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_coping",
+          "time": "2026-02-14T18:38:56.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "evening_check",
+          "time": "2026-02-13T18:50:49.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 4,
+          "context": "after_coping",
+          "time": "2026-02-13T15:24:09.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_coping",
+          "time": "2026-02-13T15:06:09.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "morning_check",
+          "time": "2026-02-12T13:27:52.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_coping",
+          "time": "2026-02-12T10:00:21.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "after_warning",
+          "time": "2026-02-12T09:48:21.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 4,
+          "context": "morning_check",
+          "time": "2026-02-10T08:34:00.245333",
+          "screen": "MoodCheckScreen"
+        }
+      ]
+    },
+    "mood_trend": "stable"
+  },
+  "USER00024183": {
+    "user_id": "USER00024183",
+    "top_screens_7d": [
+      [
+        "CopingActivitiesScreen",
+        29
+      ],
+      [
+        "MoodCheckScreen",
+        17
+      ],
+      [
+        "WarningSignsScreen",
+        16
+      ],
+      [
+        "SettingsScreen",
+        9
+      ],
+      [
+        "ResourcesScreen",
+        7
+      ]
+    ],
+    "top_screens_30d": [
+      [
+        "CopingActivitiesScreen",
+        166
+      ],
+      [
+        "MoodCheckScreen",
+        86
+      ],
+      [
+        "WarningSignsScreen",
+        78
+      ],
+      [
+        "SettingsScreen",
+        27
+      ],
+      [
+        "ResourcesScreen",
+        26
+      ]
+    ],
+    "typical_flows": [
+      [
+        [
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "MoodCheckScreen"
+        ],
+        6
+      ],
+      [
+        [
+          "CopingActivitiesScreen",
+          "MoodCheckScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen"
+        ],
+        5
+      ],
+      [
+        [
+          "MoodCheckScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen"
+        ],
+        3
+      ]
+    ],
+    "typical_flows_30d": [
+      [
+        [
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "MoodCheckScreen"
+        ],
+        6
+      ],
+      [
+        [
+          "CopingActivitiesScreen",
+          "MoodCheckScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen"
+        ],
+        5
+      ],
+      [
+        [
+          "MoodCheckScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen",
+          "CopingActivitiesScreen"
+        ],
+        3
+      ]
+    ],
+    "recently_used": [
+      {
+        "screen": "MoodCheckScreen",
+        "time": "2026-02-15T17:57:05.245333",
+        "platform": "ANDROID"
+      },
+      {
+        "screen": "MoodCheckScreen",
+        "time": "2026-02-15T17:31:05.245333",
+        "platform": "ANDROID"
+      },
+      {
+        "screen": "CopingActivitiesScreen",
+        "time": "2026-02-15T17:11:05.245333",
+        "platform": "ANDROID"
+      },
+      {
+        "screen": "CopingActivitiesScreen",
+        "time": "2026-02-15T17:10:05.245333",
+        "platform": "IOS"
+      },
+      {
+        "screen": "CopingActivitiesScreen",
+        "time": "2026-02-15T16:41:05.245333",
+        "platform": "ANDROID"
+      }
+    ],
+    "return_usage_7d": {
+      "active_days": 6,
+      "streak": 0,
+      "daily_activity": {
+        "2026-02-16": 0,
+        "2026-02-15": 11,
+        "2026-02-14": 14,
+        "2026-02-13": 12,
+        "2026-02-12": 24,
+        "2026-02-11": 14,
+        "2026-02-10": 16
+      }
+    },
+    "return_usage_30d": {
+      "active_days": 30,
+      "streak": 0,
+      "daily_activity": {
+        "2026-02-16": 0,
+        "2026-02-15": 11,
+        "2026-02-14": 14,
+        "2026-02-13": 12,
+        "2026-02-12": 24,
+        "2026-02-11": 14,
+        "2026-02-10": 16,
+        "2026-02-09": 6,
+        "2026-02-08": 18,
+        "2026-02-07": 19,
+        "2026-02-06": 14,
+        "2026-02-05": 23,
+        "2026-02-04": 9,
+        "2026-02-03": 12,
+        "2026-02-02": 18,
+        "2026-02-01": 17,
+        "2026-01-31": 10,
+        "2026-01-30": 17,
+        "2026-01-29": 14,
+        "2026-01-28": 16,
+        "2026-01-27": 14,
+        "2026-01-26": 17,
+        "2026-01-25": 15,
+        "2026-01-24": 9,
+        "2026-01-23": 16,
+        "2026-01-22": 14,
+        "2026-01-21": 21,
+        "2026-01-20": 24,
+        "2026-01-19": 19,
+        "2026-01-18": 10
+      }
+    },
+    "drop_off_points": [
+      [
+        "CopingActivitiesScreen",
+        34
+      ],
+      [
+        "MoodCheckScreen",
+        21
+      ],
+      [
+        "WarningSignsScreen",
+        13
+      ]
+    ],
+    "warning_signs_precursors": [],
+    "mood_metrics_7d": {
+      "average_mood": 3.25,
+      "mood_count": 12,
+      "mood_distribution": {
+        "1": 1,
+        "2": 1,
+        "3": 5,
+        "4": 4,
+        "5": 1
+      },
+      "mood_by_context": {
+        "evening_check": 3.0,
+        "after_coping": 3.33,
+        "after_warning": 3.0,
+        "manual": 3.5,
+        "morning_check": 3.5
+      },
+      "recent_moods": [
+        {
+          "value": 3,
+          "context": "after_coping",
+          "time": "2026-02-15T15:12:35.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "after_warning",
+          "time": "2026-02-14T20:21:03.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 4,
+          "context": "manual",
+          "time": "2026-02-12T17:17:15.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 1,
+          "context": "evening_check",
+          "time": "2026-02-12T13:37:01.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 4,
+          "context": "after_coping",
+          "time": "2026-02-12T12:02:10.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "morning_check",
+          "time": "2026-02-11T08:20:22.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 5,
+          "context": "morning_check",
+          "time": "2026-02-11T06:46:38.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "manual",
+          "time": "2026-02-10T18:17:38.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "after_warning",
+          "time": "2026-02-10T14:11:09.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "after_coping",
+          "time": "2026-02-10T08:49:05.245333",
+          "screen": "MoodCheckScreen"
+        }
+      ]
+    },
+    "mood_metrics_30d": {
+      "average_mood": 2.72,
+      "mood_count": 57,
+      "mood_distribution": {
+        "1": 10,
+        "2": 12,
+        "3": 22,
+        "4": 10,
+        "5": 3
+      },
+      "mood_by_context": {
+        "after_warning": 2.2,
+        "manual": 2.83,
+        "evening_check": 2.88,
+        "after_coping": 3.11,
+        "morning_check": 2.44
+      },
+      "recent_moods": [
+        {
+          "value": 3,
+          "context": "after_coping",
+          "time": "2026-02-15T15:12:35.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "after_warning",
+          "time": "2026-02-14T20:21:03.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 4,
+          "context": "manual",
+          "time": "2026-02-12T17:17:15.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 1,
+          "context": "evening_check",
+          "time": "2026-02-12T13:37:01.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 4,
+          "context": "after_coping",
+          "time": "2026-02-12T12:02:10.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 2,
+          "context": "morning_check",
+          "time": "2026-02-11T08:20:22.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 5,
+          "context": "morning_check",
+          "time": "2026-02-11T06:46:38.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "manual",
+          "time": "2026-02-10T18:17:38.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "after_warning",
+          "time": "2026-02-10T14:11:09.245333",
+          "screen": "MoodCheckScreen"
+        },
+        {
+          "value": 3,
+          "context": "after_coping",
+          "time": "2026-02-10T08:49:05.245333",
+          "screen": "MoodCheckScreen"
+        }
+      ]
+    },
+    "mood_trend": "improving"
+  }
+}

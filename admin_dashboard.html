@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minplan - Admin Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1A2332 0%, #2C3E50 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #5BC0BE;
+        }
+        
+        .subtitle {
+            opacity: 0.8;
+            font-size: 16px;
+            color: #FFFFFF;
+        }
+        
+        .admin-badge {
+            display: inline-block;
+            background: #5BC0BE;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card h2 {
+            font-size: 18px;
+            color: #2C3E50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #5BC0BE 0%, #4DBDAD 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-card.green {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        }
+        
+        .stat-card.orange {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        
+        .stat-card.blue {
+            background: linear-gradient(135deg, #5BC0BE 0%, #4DBDAD 100%);
+        }
+        
+        .stat-card .value {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        
+        .user-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .user-item:last-child {
+            border-bottom: none;
+        }
+        
+        .user-id {
+            font-family: monospace;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .user-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .user-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .mood-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .mood-label {
+            width: 80px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .mood-bar-container {
+            flex: 1;
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .mood-bar-fill {
+            height: 100%;
+            border-radius: 15px;
+            transition: width 0.3s;
+        }
+        
+        .mood-bar-fill.very-low { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .mood-bar-fill.low { background: linear-gradient(135deg, #f97316, #ea580c); }
+        .mood-bar-fill.medium { background: linear-gradient(135deg, #eab308, #ca8a04); }
+        .mood-bar-fill.good { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .mood-bar-fill.excellent { background: linear-gradient(135deg, #5BC0BE, #4DBDAD); }
+        
+        .mood-count {
+            width: 50px;
+            text-align: right;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .flow-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .flow-path {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .flow-count {
+            font-size: 12px;
+            color: #5BC0BE;
+        }
+        
+        .platform-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+        
+        .screen-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .screen-item:last-child {
+            border-bottom: none;
+        }
+        
+        .screen-name {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .screen-count {
+            font-size: 14px;
+            color: #5BC0BE;
+            font-weight: 600;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+            font-size: 14px;
+        }
+        
+        footer {
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 12px;
+            margin-top: 40px;
+        }
+        
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .trend-up {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .trend-down {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .trend-stable {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .time-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .time-filter button {
+            flex: 1;
+            padding: 8px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .time-filter button.active {
+            border-color: #5BC0BE;
+            background: #5BC0BE;
+            color: white;
+        }
+        
+        .time-filter button:hover {
+            border-color: #5BC0BE;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Minplan Admin Dashboard</h1>
+            <p class="subtitle">Aggregate insights across all users</p>
+            <span class="admin-badge">🔐 ADMIN VIEW</span>
+        </header>
+        
+        <!-- Overview Stats -->
+        <div class="stats-grid" id="overviewStats">
+            <div class="stat-card">
+                <div class="value" id="totalUsers">-</div>
+                <div class="label">Total Users</div>
+            </div>
+            <div class="stat-card green">
+                <div class="value" id="totalEvents">-</div>
+                <div class="label">Total Events</div>
+            </div>
+            <div class="stat-card orange">
+                <div class="value" id="totalSessions">-</div>
+                <div class="label">Sessions Analyzed</div>
+            </div>
+            <div class="stat-card blue">
+                <div class="value" id="avgMood">-</div>
+                <div class="label">Avg Mood Rating</div>
+            </div>
+        </div>
+        
+        <!-- Platform Distribution & Popular Screens -->
+        <div class="two-column">
+            <div class="card">
+                <h2>📱 Platform Distribution</h2>
+                <div class="chart-container">
+                    <canvas id="platformChart"></canvas>
+                </div>
+                <div class="platform-legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #5BC0BE;"></div>
+                        <span>iOS</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #22c55e;"></div>
+                        <span>Android</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>⭐ Most Popular Screens</h2>
+                <div id="popularScreens"></div>
+            </div>
+        </div>
+        
+        <!-- Common Flows & Mood Distribution -->
+        <div class="two-column">
+            <div class="card">
+                <h2>🔄 Most Common Flows</h2>
+                <p style="font-size: 12px; color: #999; margin-bottom: 15px;">Top navigation patterns across all users</p>
+                <div id="commonFlows"></div>
+            </div>
+            
+            <div class="card">
+                <h2>😊 Overall Mood Distribution</h2>
+                <p style="font-size: 12px; color: #999; margin-bottom: 15px;">Aggregate mood ratings from all users</p>
+                <div id="moodDistribution"></div>
+                <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 14px; color: #666;">Overall Trend:</span>
+                        <span id="overallTrend" class="trend-indicator">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User Breakdown -->
+        <div class="card">
+            <h2>👥 User Breakdown</h2>
+            <p style="font-size: 12px; color: #999; margin-bottom: 15px;">Individual user statistics and activity</p>
+            <div class="user-list" id="userList"></div>
+        </div>
+        
+        <!-- Activity Heatmap -->
+        <div class="card">
+            <div class="time-filter" id="activityTimeFilter">
+                <button class="active" data-days="7" onclick="filterActivity(7)">7 Days</button>
+                <button data-days="30" onclick="filterActivity(30)">30 Days</button>
+            </div>
+            <h2>📅 Activity Timeline</h2>
+            <div class="chart-container" style="height: 250px;">
+                <canvas id="activityChart"></canvas>
+            </div>
+            <div id="activityStats" style="margin-top: 15px;"></div>
+        </div>
+        
+        <footer>
+            <p>Minplan Insights Dashboard v1 - Admin View</p>
+            <p style="margin-top: 5px;">Data is aggregated and anonymized for privacy</p>
+        </footer>
+    </div>
+    
+    <script>
+        let metricsData = {};
+        let platformChart = null;
+        let activityChart = null;
+        let activityDays = 7;
+        let dailyActivityData = {};
+        
+        async function loadMetrics() {
+            try {
+                const response = await fetch('metrics.json');
+                metricsData = await response.json();
+                calculateAndDisplayStats();
+            } catch (error) {
+                console.error('Error loading metrics:', error);
+                document.getElementById('overviewStats').innerHTML = '<div class="empty-state">Error loading data</div>';
+            }
+        }
+        
+        function calculateAndDisplayStats() {
+            const users = Object.keys(metricsData);
+            
+            // Overview stats
+            document.getElementById('totalUsers').textContent = users.length;
+            
+            let totalEvents = 0;
+            let totalSessions = 0;
+            let moodSum = 0;
+            let moodCount = 0;
+            let platformCounts = { IOS: 0, ANDROID: 0 };
+            let screenCounts = {};
+            let flowCounts = {};
+            let moodDistribution = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+            let improving = 0, declining = 0, stable = 0;
+            let dailyActivity = {};
+            
+            users.forEach(userId => {
+                const user = metricsData[userId];
+                
+                // Count events from return usage
+                const ru30 = user.return_usage_30d || {};
+                Object.values(ru30.daily_activity || {}).forEach(count => {
+                    totalEvents += count;
+                });
+                
+                // Count sessions from drop-off points
+                user.drop_off_points.forEach(([screen, count]) => {
+                    totalSessions += count;
+                });
+                
+                // Platform from recently used
+                user.recently_used.forEach(item => {
+                    if (item.platform) {
+                        platformCounts[item.platform]++;
+                    }
+                });
+                
+                // Screen counts (aggregate top screens)
+                user.top_screens_30d.forEach(([screen, count]) => {
+                    screenCounts[screen] = (screenCounts[screen] || 0) + count;
+                });
+                
+                // Flow counts
+                user.typical_flows.forEach(([path, count]) => {
+                    const key = path.join(' → ');
+                    flowCounts[key] = (flowCounts[key] || 0) + count;
+                });
+                
+                // Mood stats
+                const mood30 = user.mood_metrics_30d || {};
+                if (mood30.average_mood) {
+                    moodSum += mood30.average_mood * mood30.mood_count;
+                    moodCount += mood30.mood_count;
+                }
+                
+                // Mood distribution
+                if (mood30.mood_distribution) {
+                    Object.entries(mood30.mood_distribution).forEach(([rating, count]) => {
+                        moodDistribution[parseInt(rating)] += count;
+                    });
+                }
+                
+                // Mood trend
+                if (user.mood_trend === 'improving') improving++;
+                else if (user.mood_trend === 'declining') declining++;
+                else stable++;
+                
+                // Daily activity aggregation
+                if (ru30.daily_activity) {
+                    Object.entries(ru30.daily_activity).forEach(([date, count]) => {
+                        dailyActivity[date] = (dailyActivity[date] || 0) + count;
+                    });
+                }
+            });
+            
+            // Store daily activity data globally for filtering
+            dailyActivityData = dailyActivity;
+            
+            // Display overview
+            document.getElementById('totalEvents').textContent = totalEvents.toLocaleString();
+            document.getElementById('totalSessions').textContent = totalSessions.toLocaleString();
+            document.getElementById('avgMood').textContent = moodCount > 0 ? (moodSum / moodCount).toFixed(1) : '-';
+            
+            // Platform chart
+            renderPlatformChart(platformCounts);
+            
+            // Popular screens
+            renderPopularScreens(screenCounts);
+            
+            // Common flows
+            renderCommonFlows(flowCounts);
+            
+            // Mood distribution
+            renderMoodDistribution(moodDistribution, improving, declining, stable);
+            
+            // User list
+            renderUserList(users);
+            
+            // Activity chart
+            renderActivityChart(dailyActivity);
+        }
+        
+        function renderPlatformChart(platformCounts) {
+            const ctx = document.getElementById('platformChart').getContext('2d');
+            
+            if (platformChart) {
+                platformChart.destroy();
+            }
+            
+            const data = [platformCounts.IOS || 0, platformCounts.ANDROID || 0];
+            const total = data.reduce((a, b) => a + b, 0);
+            
+            platformChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['iOS', 'Android'],
+                    datasets: [{
+                        data: data,
+                        backgroundColor: ['#5BC0BE', '#22c55e'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.raw;
+                                    const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                    return `${context.label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function renderPopularScreens(screenCounts) {
+            const sorted = Object.entries(screenCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 8);
+            
+            if (sorted.length === 0) {
+                document.getElementById('popularScreens').innerHTML = '<div class="empty-state">No screen data available</div>';
+                return;
+            }
+            
+            let html = '';
+            sorted.forEach(([screen, count], index) => {
+                html += `
+                    <div class="screen-item">
+                        <span class="screen-name">${index + 1}. ${screen}</span>
+                        <span class="screen-count">${count.toLocaleString()} views</span>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('popularScreens').innerHTML = html;
+        }
+        
+        function renderCommonFlows(flowCounts) {
+            const sorted = Object.entries(flowCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5);
+            
+            if (sorted.length === 0) {
+                document.getElementById('commonFlows').innerHTML = '<div class="empty-state">No flow data available</div>';
+                return;
+            }
+            
+            let html = '';
+            sorted.forEach(([path, count]) => {
+                html += `
+                    <div class="flow-item">
+                        <div class="flow-path">${path}</div>
+                        <div class="flow-count">${count} occurrences</div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('commonFlows').innerHTML = html;
+        }
+        
+        function renderMoodDistribution(distribution, improving, declining, stable) {
+            const total = Object.values(distribution).reduce((a, b) => a + b, 0);
+            
+            if (total === 0) {
+                document.getElementById('moodDistribution').innerHTML = '<div class="empty-state">No mood data available</div>';
+                return;
+            }
+            
+            const labels = ['Very Low (1)', 'Low (2)', 'Medium (3)', 'Good (4)', 'Excellent (5)'];
+            const colors = ['very-low', 'low', 'medium', 'good', 'excellent'];
+            
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                const count = distribution[i] || 0;
+                const percentage = (count / total * 100).toFixed(1);
+                const width = Math.max(percentage, 2);
+                
+                html += `
+                    <div class="mood-bar">
+                        <span class="mood-label">${labels[i-1]}</span>
+                        <div class="mood-bar-container">
+                            <div class="mood-bar-fill ${colors[i-1]}" style="width: ${width}%"></div>
+                        </div>
+                        <span class="mood-count">${count}</span>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('moodDistribution').innerHTML = html;
+            
+            // Overall trend
+            let trendHtml = '';
+            if (improving > declining && improving > stable) {
+                trendHtml = '<span class="trend-indicator trend-up">↗️ Improving</span>';
+            } else if (declining > improving && declining > stable) {
+                trendHtml = '<span class="trend-indicator trend-down">↘️ Declining</span>';
+            } else {
+                trendHtml = '<span class="trend-indicator trend-stable">➡️ Stable</span>';
+            }
+            document.getElementById('overallTrend').innerHTML = trendHtml;
+        }
+        
+        function renderUserList(users) {
+            if (users.length === 0) {
+                document.getElementById('userList').innerHTML = '<div class="empty-state">No users found</div>';
+                return;
+            }
+            
+            let html = '';
+            users.forEach(userId => {
+                const user = metricsData[userId];
+                const events = Object.values(user.return_usage_30d?.daily_activity || {}).reduce((a, b) => a + b, 0);
+                const avgMood = user.mood_metrics_30d?.average_mood;
+                const trend = user.mood_trend;
+                
+                let trendIcon = '➡️';
+                let trendClass = 'stable';
+                if (trend === 'improving') {
+                    trendIcon = '↗️';
+                    trendClass = 'up';
+                } else if (trend === 'declining') {
+                    trendIcon = '↘️';
+                    trendClass = 'down';
+                }
+                
+                html += `
+                    <div class="user-item">
+                        <span class="user-id">${userId.substring(0, 16)}...</span>
+                        <div class="user-stats">
+                            <span class="user-stat">📊 ${events} events</span>
+                            <span class="user-stat">😊 ${avgMood ? avgMood.toFixed(1) : '-'}</span>
+                            <span class="user-stat">${trendIcon}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('userList').innerHTML = html;
+        }
+        
+        function filterActivity(days) {
+            activityDays = days;
+            document.querySelectorAll('#activityTimeFilter button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            renderActivityChart(dailyActivityData);
+        }
+        
+        function renderActivityChart(dailyActivity) {
+            const ctx = document.getElementById('activityChart').getContext('2d');
+            
+            if (activityChart) {
+                activityChart.destroy();
+            }
+            
+            const sortedDates = Object.keys(dailyActivity).sort();
+            const lastNDays = sortedDates.slice(-activityDays);
+            
+            const labels = lastNDays.map(date => {
+                const d = new Date(date);
+                if (activityDays <= 7) {
+                    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+                } else {
+                    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                }
+            });
+            
+            const data = lastNDays.map(date => dailyActivity[date] || 0);
+            const totalEvents = data.reduce((a, b) => a + b, 0);
+            const avgPerDay = (totalEvents / activityDays).toFixed(1);
+            
+            activityChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Events',
+                        data: data,
+                        borderColor: '#5BC0BE',
+                        backgroundColor: 'rgba(91, 192, 190, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: activityDays <= 7 ? 6 : 4,
+                        pointBackgroundColor: '#5BC0BE'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Events', color: '#666' },
+                            ticks: { color: '#666' }
+                        },
+                        x: {
+                            ticks: { 
+                                color: '#666',
+                                maxRotation: 45,
+                                minRotation: 45
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Update activity stats
+            const maxEvents = Math.max(...data);
+            const minEvents = Math.min(...data);
+            document.getElementById('activityStats').innerHTML = `
+                <div style="display: flex; justify-content: space-around; text-align: center; padding: 10px 0; border-top: 1px solid #eee;">
+                    <div>
+                        <div style="font-size: 24px; font-weight: bold; color: #5BC0BE;">${totalEvents.toLocaleString()}</div>
+                        <div style="font-size: 12px; color: #999;">Total Events</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: bold; color: #22c55e;">${avgPerDay}</div>
+                        <div style="font-size: 12px; color: #999;">Avg/Day</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: bold; color: #f59e0b;">${maxEvents}</div>
+                        <div style="font-size: 12px; color: #999;">Peak Day</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Initialize
+        loadMetrics();
+    </script>
+</body>
+</html>

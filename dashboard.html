@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minplan Insights Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1A2332 0%, #2C3E50 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #5BC0BE;
+        }
+        
+        .header p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .user-selector {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .user-selector select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .user-selector select:focus {
+            outline: none;
+            border-color: #5BC0BE;
+        }
+        
+        .time-filter {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .time-filter button {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .time-filter button.active {
+            background: #5BC0BE;
+            color: white;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E0F7F6;
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2C3E50;
+        }
+        
+        .card-badge {
+            background: #E0F7F6;
+            color: #5BC0BE;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #5BC0BE 0%, #4DBDAD 100%);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            color: white;
+        }
+        
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 200px;
+            margin: 15px 0;
+        }
+        
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .list-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-main {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-weight: 500;
+            color: #2C3E50;
+            margin-bottom: 3px;
+        }
+        
+        .item-subtitle {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .item-count {
+            background: #E0F7F6;
+            color: #5BC0BE;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .flow-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .flow-path {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #2C3E50;
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+        
+        .flow-count {
+            font-size: 11px;
+            color: #5BC0BE;
+        }
+        
+        .recent-item {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+        
+        .recent-icon {
+            width: 40px;
+            height: 40px;
+            background: #E0F7F6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .recent-content {
+            flex: 1;
+        }
+        
+        .recent-title {
+            font-weight: 500;
+            color: #2C3E50;
+            margin-bottom: 3px;
+        }
+        
+        .recent-meta {
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .mood-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .mood-label {
+            width: 60px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .mood-bar-bg {
+            flex: 1;
+            height: 24px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .mood-bar-fill {
+            height: 100%;
+            border-radius: 12px;
+            transition: width 0.3s;
+        }
+        
+        .mood-bar-fill.very-low { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .mood-bar-fill.low { background: linear-gradient(135deg, #f97316, #ea580c); }
+        .mood-bar-fill.medium { background: linear-gradient(135deg, #eab308, #ca8a04); }
+        .mood-bar-fill.good { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .mood-bar-fill.excellent { background: linear-gradient(135deg, #5BC0BE, #4DBDAD); }
+        
+        .mood-count {
+            width: 40px;
+            text-align: right;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2C3E50;
+        }
+        
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .trend-up {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .trend-down {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .trend-stable {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .mood-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .mood-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #5BC0BE;
+        }
+        
+        .mood-label-large {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+            font-size: 14px;
+        }
+        
+        #journey-flow-container {
+            margin: 10px 0;
+        }
+        
+        .journey-card {
+            background: linear-gradient(135deg, #f8fffe 0%, #f0f9f8 100%);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid #5BC0BE;
+            transition: all 0.2s ease;
+        }
+        
+        .journey-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(91, 192, 190, 0.2);
+        }
+        
+        .journey-card:last-child {
+            margin-bottom: 0;
+        }
+        
+        .journey-card.frequent {
+            border-left-color: #5BC0BE;
+            background: linear-gradient(135deg, #f0fffe 0%, #e6f7f6 100%);
+        }
+        
+        .journey-card.regular {
+            border-left-color: #4DADA8;
+            background: linear-gradient(135deg, #f8fffe 0%, #f2fbfa 100%);
+        }
+        
+        .journey-card.occasional {
+            border-left-color: #A8E5E3;
+            background: linear-gradient(135deg, #fefffe 0%, #fafefa 100%);
+        }
+        
+        .journey-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .journey-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .journey-card.frequent .journey-label { color: #5BC0BE; }
+        .journey-card.regular .journey-label { color: #4DADA8; }
+        .journey-card.occasional .journey-label { color: #7CBDBB; }
+        
+        .journey-badge {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .journey-card.frequent .journey-badge {
+            background: #5BC0BE;
+            color: white;
+        }
+        
+        .journey-card.regular .journey-badge {
+            background: #4DADA8;
+            color: white;
+        }
+        
+        .journey-card.occasional .journey-badge {
+            background: #A8E5E3;
+            color: #1A2332;
+        }
+        
+        .journey-path {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+        
+        .journey-step {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #2C3E50;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        
+        .journey-step .emoji {
+            font-size: 14px;
+        }
+        
+        .journey-arrow {
+            color: #5BC0BE;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .journey-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .journey-frequency {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        
+        .frequency-count {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+        
+        .frequency-label {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .frequency-bar-container {
+            width: 100px;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .frequency-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .journey-card.frequent .frequency-bar { background: linear-gradient(90deg, #5BC0BE, #3BA8A5); }
+        .journey-card.regular .frequency-bar { background: linear-gradient(90deg, #4DADA8, #3D9D98); }
+        .journey-card.occasional .frequency-bar { background: linear-gradient(90deg, #A8E5E3, #88D5D3); }
+        
+        @media (max-width: 480px) {
+            .journey-step {
+                font-size: 12px;
+                padding: 3px 8px;
+            }
+            
+            .journey-path {
+                gap: 4px;
+            }
+            
+            .journey-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .frequency-bar-container {
+                width: 100%;
+            }
+        }
+        
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #5BC0BE;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 12px;
+        }
+        
+        @media (max-width: 480px) {
+            .stat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .stat-card .value {
+                font-size: 24px;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Minplan Insights</h1>
+        <p>Your personal usage dashboard</p>
+    </div>
+    
+    <div class="container">
+        <div class="controls">
+            <div class="user-selector">
+                <select id="userSelect">
+                    <option value="">Select a user...</option>
+                </select>
+            </div>
+            <div class="time-filter">
+                <button class="active" data-days="7">7 Days</button>
+                <button data-days="30">30 Days</button>
+            </div>
+        </div>
+        
+        <!-- Activity Overview -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">📊 Activity Overview</span>
+            </div>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="value" id="activeDays">0</div>
+                    <div class="label">Active Days</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value" id="streak">0</div>
+                    <div class="label">Day Streak 🔥</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Activity Timeline -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">📈 Activity Timeline</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="timelineChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- Top Screens -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">⭐ Your Top Screens</span>
+                <span class="card-badge" id="screenCount">0 screens</span>
+            </div>
+            <div id="topScreens" class="chart-container">
+                <canvas id="screensChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- Typical Flows -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">🔄 Your Typical Flows</span>
+                <span class="card-badge">Top paths</span>
+            </div>
+            <div id="typicalFlows"></div>
+        </div>
+        
+        <!-- Journey Flow -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">🧭 Your Journey Flow</span>
+                <span class="card-badge">Top 3 paths</span>
+            </div>
+            <div id="journey-flow-container"></div>
+        </div>
+        
+        <!-- Recently Visited -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">🕐 Recently Visited</span>
+            </div>
+            <div id="recentScreens"></div>
+        </div>
+        
+        <!-- Drop-off Points -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">🛑 Drop-off Points</span>
+                <span class="card-badge">Session ends</span>
+            </div>
+            <div id="dropOffs"></div>
+        </div>
+        
+        <!-- Warning Signs Path -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">⚠️ Before Warning Signs</span>
+                <span class="card-badge">Precursors</span>
+            </div>
+            <div id="warningPrecursors"></div>
+        </div>
+        
+        <!-- Mood Tracking -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">😊 Your Mood</span>
+                <span id="moodTrend" class="card-badge">-</span>
+            </div>
+            <div id="moodSummary" class="mood-summary">
+                <div>
+                    <div class="mood-value" id="avgMood">-</div>
+                    <div class="mood-label-large">Average Mood</div>
+                </div>
+                <div id="moodContext"></div>
+            </div>
+            <div id="moodDistribution" style="margin-top: 15px;"></div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Minplan Insights Dashboard v1
+    </div>
+
+    <script>
+        let metricsData = {};
+        let currentUser = null;
+        let timeDays = 7;
+        let timelineChart = null;
+        let screensChart = null;
+        
+        // Screen name to emoji mapping
+        const screenEmoji = {
+            'CopingActivitiesScreen': '🧠',
+            'MoodCheckScreen': '🎯',
+            'WarningSignsScreen': '⚠️',
+            'SettingsScreen': '⚙️',
+            'ResourcesScreen': '📚',
+            'HomeScreen': '🏠',
+            'SosScreen': '🆘',
+            'SafetyPlanScreen': '🛡️',
+            'GroundingExercisesScreen': '🧘',
+            'RelaxationScreen': '😌',
+            'JournalScreen': '📝',
+            'GoalsScreen': '🎯',
+            'ProgressScreen': '📊',
+            'ProfileScreen': '👤',
+            'HelpScreen': '❓',
+            'ContactScreen': '📞',
+            'AboutScreen': 'ℹ️'
+        };
+        
+        // Get emoji for a screen name
+        function getScreenEmoji(screenName) {
+            return screenEmoji[screenName] || '📱';
+        }
+        
+        // Get short name for screen
+        function getShortName(screenName) {
+            // Remove 'Screen' suffix and split camel case
+            return screenName
+                .replace('Screen', '')
+                .replace(/([A-Z])/g, ' $1')
+                .trim();
+        }
+        
+        // Convert frequency to human-readable text
+        function getFrequencyLabel(count, days) {
+            const perDay = count / days;
+            if (perDay >= 1) {
+                return 'About once per day';
+            } else if (perDay >= 0.5) {
+                return 'Every other day';
+            } else if (perDay >= 0.33) {
+                return 'A few times a week';
+            } else if (perDay >= 0.14) {
+                return 'About once a week';
+            } else {
+                return 'Occasional';
+            }
+        }
+        
+        // Get frequency class based on count
+        function getFrequencyClass(count) {
+            if (count >= 6) return 'frequent';
+            if (count >= 3) return 'regular';
+            return 'occasional';
+        }
+        
+        // Render journey flow cards
+        function renderJourneyFlow(flows) {
+            const container = document.getElementById('journey-flow-container');
+            
+            if (!flows || flows.length === 0) {
+                container.innerHTML = '<div class="empty-state">No journey data available yet. Keep using the app to see your patterns!</div>';
+                return;
+            }
+            
+            // Get max count for bar scaling
+            const maxCount = Math.max(...flows.slice(0, 3).map(f => f[1]));
+            
+            // Journey labels
+            const journeyLabels = ['Most Common Path', 'Second Path', 'Third Path'];
+            
+            let html = '';
+            flows.slice(0, 3).forEach((flow, index) => {
+                const [path, count] = flow;
+                const frequencyClass = getFrequencyClass(count);
+                const frequencyLabel = getFrequencyLabel(count, timeDays);
+                const barWidth = (count / maxCount) * 100;
+                
+                html += `
+                    <div class="journey-card ${frequencyClass}">
+                        <div class="journey-header">
+                            <span class="journey-label">${journeyLabels[index]}</span>
+                            <span class="journey-badge">${frequencyLabel.split(' ')[0]}</span>
+                        </div>
+                        <div class="journey-path">
+                            ${path.map((screen, i) => `
+                                <span class="journey-step">
+                                    <span class="emoji">${getScreenEmoji(screen)}</span>
+                                    <span class="name">${getShortName(screen)}</span>
+                                </span>
+                                ${i < path.length - 1 ? '<span class="journey-arrow">→</span>' : ''}
+                            `).join('')}
+                        </div>
+                        <div class="journey-footer">
+                            <div class="journey-frequency">
+                                <span class="frequency-count">${count}</span>
+                                <span class="frequency-label">times • ${frequencyLabel}</span>
+                            </div>
+                            <div class="frequency-bar-container">
+                                <div class="frequency-bar" style="width: ${barWidth}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        async function loadMetrics() {
+            try {
+                const response = await fetch('metrics.json');
+                metricsData = await response.json();
+                populateUserSelector();
+            } catch (error) {
+                console.error('Error loading metrics:', error);
+            }
+        }
+        
+        function populateUserSelector() {
+            const select = document.getElementById('userSelect');
+            select.innerHTML = '<option value="">Select a user...</option>';
+            
+            const userIds = Object.keys(metricsData);
+            userIds.forEach(userId => {
+                const option = document.createElement('option');
+                option.value = userId;
+                option.textContent = userId.substring(0, 16) + '...';
+                select.appendChild(option);
+            });
+            
+            // Auto-select the first user
+            if (userIds.length > 0) {
+                select.value = userIds[0];
+                currentUser = userIds[0];
+                updateDashboard();
+            }
+        }
+        
+        document.getElementById('userSelect').addEventListener('change', (e) => {
+            currentUser = e.target.value;
+            if (currentUser) {
+                updateDashboard();
+            }
+        });
+        
+        document.querySelectorAll('.time-filter button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.time-filter button').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                timeDays = parseInt(e.target.dataset.days);
+                if (currentUser) {
+                    updateDashboard();
+                }
+            });
+        });
+        
+        function updateDashboard() {
+            const metrics = metricsData[currentUser];
+            if (!metrics) return;
+            
+            const data = timeDays === 7 ? {
+                activeDays: metrics.return_usage_7d?.active_days || 0,
+                streak: metrics.return_usage_7d?.streak || 0,
+                dailyActivity: metrics.return_usage_7d?.daily_activity || {},
+                topScreens: metrics.top_screens_7d || [],
+                flows: metrics.typical_flows || [],
+                recent: metrics.recently_used || [],
+                dropOffs: metrics.drop_off_points || [],
+                warningPrecursors: metrics.warning_signs_precursors || [],
+                mood: metrics.mood_metrics_7d || {},
+                moodTrend: metrics.mood_trend || 'stable'
+            } : {
+                activeDays: metrics.return_usage_30d?.active_days || 0,
+                streak: metrics.return_usage_30d?.streak || 0,
+                dailyActivity: metrics.return_usage_30d?.daily_activity || {},
+                topScreens: metrics.top_screens_30d || [],
+                flows: metrics.typical_flows || [],
+                recent: metrics.recently_used || [],
+                dropOffs: metrics.drop_off_points || [],
+                warningPrecursors: metrics.warning_signs_precursors || [],
+                mood: metrics.mood_metrics_30d || {},
+                moodTrend: metrics.mood_trend || 'stable'
+            };
+            
+            // Update stats
+            document.getElementById('activeDays').textContent = data.activeDays;
+            document.getElementById('streak').textContent = data.streak;
+            
+            // Update timeline
+            updateTimeline(data.dailyActivity);
+            
+            // Update top screens
+            updateTopScreens(data.topScreens);
+            
+            // Update flows
+            updateFlows(data.flows);
+            
+            // Update recent
+            updateRecent(data.recent);
+            
+            // Update drop-offs
+            updateDropOffs(data.dropOffs);
+            
+            // Update warning precursors
+            updateWarningPrecursors(data.warningPrecursors);
+            
+            // Update mood
+            updateMood(data.mood, data.moodTrend);
+            
+            // Update journey flow
+            renderJourneyFlow(data.flows);
+        }
+        
+        function updateTimeline(dailyActivity) {
+            const ctx = document.getElementById('timelineChart').getContext('2d');
+            
+            if (timelineChart) {
+                timelineChart.destroy();
+            }
+            
+            const labels = Object.keys(dailyActivity).sort();
+            const values = labels.map(l => dailyActivity[l] || 0);
+            const displayLabels = labels.map(l => {
+                const d = new Date(l);
+                return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            });
+            
+            timelineChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: displayLabels,
+                    datasets: [{
+                        label: 'Events',
+                        data: values,
+                        borderColor: '#5BC0BE',
+                        backgroundColor: 'rgba(91, 192, 190, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true },
+                        x: { display: true }
+                    }
+                }
+            });
+        }
+        
+        function updateTopScreens(screens) {
+            const ctx = document.getElementById('screensChart').getContext('2d');
+            
+            if (screensChart) {
+                screensChart.destroy();
+            }
+            
+            document.getElementById('screenCount').textContent = `${screens.length} screens`;
+            
+            const labels = screens.map(s => s[0]);
+            const values = screens.map(s => s[1]);
+            
+            screensChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Visits',
+                        data: values,
+                        backgroundColor: '#5BC0BE',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+        
+        function updateFlows(flows) {
+            const container = document.getElementById('typicalFlows');
+            
+            if (!flows || flows.length === 0) {
+                container.innerHTML = '<div class="empty-state">No flow data available</div>';
+                return;
+            }
+            
+            let html = '';
+            flows.slice(0, 5).forEach(([path, count]) => {
+                html += `
+                    <div class="flow-item">
+                        <div class="flow-path">${path.join(' → ')}</div>
+                        <div class="flow-count">${count} times</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function updateRecent(recent) {
+            const container = document.getElementById('recentScreens');
+            
+            if (!recent || recent.length === 0) {
+                container.innerHTML = '<div class="empty-state">No recent activity</div>';
+                return;
+            }
+            
+            let html = '';
+            recent.slice(0, 5).forEach(item => {
+                const time = new Date(item.time);
+                const timeStr = time.toLocaleDateString('en-US', { 
+                    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' 
+                });
+                html += `
+                    <div class="recent-item">
+                        <div class="recent-icon">📱</div>
+                        <div class="recent-content">
+                            <div class="recent-title">${item.screen}</div>
+                            <div class="recent-meta">${timeStr} • ${item.platform || 'Unknown'}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function updateDropOffs(dropOffs) {
+            const container = document.getElementById('dropOffs');
+            
+            if (!dropOffs || dropOffs.length === 0) {
+                container.innerHTML = '<div class="empty-state">No drop-off data</div>';
+                return;
+            }
+            
+            let html = '';
+            dropOffs.forEach(([screen, count]) => {
+                html += `
+                    <div class="list-item">
+                        <div class="item-main">
+                            <div class="item-title">${screen}</div>
+                        </div>
+                        <div class="item-count">${count}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function updateWarningPrecursors(precursors) {
+            const container = document.getElementById('warningPrecursors');
+            
+            if (!precursors || precursors.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <div style="font-size: 32px; margin-bottom: 10px;">✅</div>
+                        <div style="font-weight: 600; color: #16a34a; margin-bottom: 5px;">No Warning Signs Recorded</div>
+                        <div style="font-size: 12px; color: #888;">Great! You haven't visited any warning signs screens recently. Keep up the good work!</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            precursors.forEach(([screen, count]) => {
+                html += `
+                    <div class="list-item">
+                        <div class="item-main">
+                            <div class="item-title">${screen}</div>
+                            <div class="item-subtitle">Often precedes warning signs</div>
+                        </div>
+                        <div class="item-count">${count}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function updateMood(mood, trend) {
+            const avgMood = mood.average_mood || '-';
+            document.getElementById('avgMood').textContent = typeof avgMood === 'number' ? avgMood.toFixed(1) : avgMood;
+            
+            // Trend
+            let trendClass = 'trend-stable';
+            let trendText = '➡️ Stable';
+            if (trend === 'improving') {
+                trendClass = 'trend-up';
+                trendText = '↗️ Improving';
+            } else if (trend === 'declining') {
+                trendClass = 'trend-down';
+                trendText = '↘️ Declining';
+            }
+            document.getElementById('moodTrend').textContent = trendText;
+            document.getElementById('moodTrend').className = `trend-indicator ${trendClass}`;
+            
+            // Distribution
+            const container = document.getElementById('moodDistribution');
+            const dist = mood.mood_distribution || {};
+            const total = Object.values(dist).reduce((a, b) => a + b, 0);
+            
+            if (total === 0) {
+                container.innerHTML = '<div class="empty-state">No mood data available</div>';
+                return;
+            }
+            
+            const labels = ['1', '2', '3', '4', '5'];
+            const colors = ['very-low', 'low', 'medium', 'good', 'excellent'];
+            
+            let html = '';
+            labels.forEach((label, i) => {
+                const count = dist[i + 1] || 0;
+                const pct = total > 0 ? (count / total * 100) : 0;
+                html += `
+                    <div class="mood-bar">
+                        <span class="mood-label">${label}</span>
+                        <div class="mood-bar-bg">
+                            <div class="mood-bar-fill ${colors[i]}" style="width: ${Math.max(pct, 2)}%"></div>
+                        </div>
+                        <span class="mood-count">${count}</span>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // Initialize
+        loadMetrics();
+    </script>
+</body>
+</html>
